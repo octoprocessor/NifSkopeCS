@@ -310,6 +310,7 @@ SOURCES += \
 	src/spells/tangentspace.cpp \
 	src/spells/texture.cpp \
 	src/spells/transform.cpp \
+	src/spells/vertexedit.cpp \
 	src/ui/widgets/colorwheel.cpp \
 	src/ui/widgets/ddspreview.cpp \
 	src/ui/widgets/filebrowser.cpp \
