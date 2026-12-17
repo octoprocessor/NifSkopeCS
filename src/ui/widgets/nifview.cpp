@@ -33,6 +33,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "nifview.h"
 
 #include "spellbook.h"
+#include "spells/blocks.h"
 #include "model/basemodel.h"
 #include "model/nifmodel.h"
 #include "model/nifproxymodel.h"
@@ -254,10 +255,10 @@ void NifTreeView::updateConditionRecurse( const QModelIndex & index )
 }
 
 auto splitMime = []( QString format ) {
-	QStringList split = format.split( "/" );
-	if ( split.value( 0 ) == "nifskope"
-		 && (split.value( 1 ) == "niblock" || split.value( 1 ) == "nibranch") )
-		return !split.value( 2 ).isEmpty();
+	QStringList split = clipboardFormatName( format ).split( MIME_SEP );
+	if ( split.value( MIME_IDX_APP ) == "nifskope"
+		 && ( split.value( MIME_IDX_STREAM ) == "niblock" || split.value( MIME_IDX_STREAM ) == "nibranch" ) )
+		return !split.value( MIME_IDX_VER ).isEmpty();
 
 	return false;
 };

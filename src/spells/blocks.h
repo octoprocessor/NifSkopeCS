@@ -22,6 +22,17 @@ typedef enum {
 	MIME_IDX_TYPE
 } CopyPasteMimeTypes;
 
+//! Separator between the parts of a NifSkope clipboard format name
+extern const char * MIME_SEP;
+
+//! Name of a NifSkope clipboard format, with Qt's Windows wrapper removed
+/*!
+ * QWindowsClipboard reports the raw format name only while this process owns the clipboard. Once
+ * the data was copied by another process, Qt reports the name wrapped as
+ * application/x-qt-windows-mime;value="<name>", so the paste spells unwrap it before parsing.
+ */
+QString clipboardFormatName( const QString & format );
+
 //! Copy a branch (a block and its descendents) to the clipboard
 class spCopyBranch final : public Spell
 {

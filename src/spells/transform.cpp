@@ -1,4 +1,5 @@
 #include "transform.h"
+#include "blocks.h"
 
 #include "ui/widgets/nifeditors.h"
 #include "gl/gltools.h"
@@ -389,7 +390,7 @@ public:
 
 		if ( Transform::canConstruct( nif, index ) && mime ) {
 			for ( const QString& form : mime->formats() ) {
-				if ( form == "nifskope/transform" )
+				if ( clipboardFormatName( form ) == "nifskope/transform" )
 					return true;
 			}
 		}
@@ -403,7 +404,7 @@ public:
 
 		if ( mime ) {
 			for ( const QString& form : mime->formats() ) {
-				if ( form == "nifskope/transform" ) {
+				if ( clipboardFormatName( form ) == "nifskope/transform" ) {
 					QByteArray data = mime->data( form );
 					QBuffer buffer( &data );
 

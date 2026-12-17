@@ -33,6 +33,22 @@ const char * MIME_SEP = "˂"; // This is Unicode U+02C2
 const char * STR_BR = "nifskope˂nibranch˂%1";
 const char * STR_BL = "nifskope˂niblock˂%1˂%2";
 
+//! Name of a NifSkope clipboard format, with Qt's Windows wrapper removed
+QString clipboardFormatName( const QString & format )
+{
+	// Windows keeps the format under its own name, but Qt reports a custom format that was put
+	// on the clipboard by another process as application/x-qt-windows-mime;value="<name>",
+	// and the MIME_SEP split below cannot see the parts through the wrapper.
+	static const QLatin1String qtWrapper( "application/x-qt-windows-mime;value=\"" );
+	if ( format.startsWith( qtWrapper, Qt::CaseInsensitive ) ) {
+		const qsizetype end = format.lastIndexOf( QLatin1Char( '"' ) );
+		if ( end > qtWrapper.size() )
+			return format.mid( qtWrapper.size(), end - qtWrapper.size() );
+	}
+
+	return format;
+}
+
 
 // Since nifxml doesn't track any of this data...
 
@@ -1114,7 +1130,7 @@ public:
 
 	QPair<QString, QString> acceptFormat( const QString & format, const NifModel * nif )
 	{
-		QStringList split = format.split( MIME_SEP );
+		QStringList split = clipboardFormatName( format ).split( MIME_SEP );
 
 		NiMesh::DataStreamMetadata metadata = {};
 		auto bType = nif->extractRTTIArgs( split.value( MIME_IDX_TYPE ), metadata );
@@ -1230,7 +1246,7 @@ public:
 
 	QPair<QString, QString> acceptFormat( const QString & format, const NifModel * nif, const QModelIndex & iBlock )
 	{
-		QStringList split = format.split( MIME_SEP );
+		QStringList split = clipboardFormatName( format ).split( MIME_SEP );
 
 		NiMesh::DataStreamMetadata metadata = {};
 		auto bType = nif->extractRTTIArgs( split.value( MIME_IDX_TYPE ), metadata );
@@ -1404,7 +1420,7 @@ REGISTER_SPELL( spCopyBranch )
 QString spPasteBranch::acceptFormat( const QString & format, const NifModel * nif )
 {
 	Q_UNUSED( nif );
-	QStringList split = format.split( MIME_SEP );
+	QStringList split = clipboardFormatName( format ).split( MIME_SEP );
 
 	if ( split.value( MIME_IDX_APP ) == "nifskope" && split.value( MIME_IDX_STREAM ) == "nibranch" )
 		return split.value( MIME_IDX_VER );
@@ -1553,7 +1569,7 @@ public:
 	QString acceptFormat( const QString & format, const NifModel * nif )
 	{
 		Q_UNUSED( nif );
-		QStringList split = format.split( MIME_SEP );
+		QStringList split = clipboardFormatName( format ).split( MIME_SEP );
 
 		if ( split.value( 0 ) == "nifskope" && split.value( 1 ) == "nibranch" )
 			return split.value( 2 );
