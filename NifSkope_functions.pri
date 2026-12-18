@@ -188,6 +188,11 @@ defineReplace(QtBins) {
 			$$[QT_INSTALL_BINS]/libzstd.dll \
 			$$[QT_INSTALL_BINS]/zlib1.dll
 
+		# zlib 1.4 in MSYS2 also ships libz-1.dll, and Qt 6 links against it
+		exists($$[QT_INSTALL_BINS]/libz-1.dll) {
+			list += $$[QT_INSTALL_BINS]/libz-1.dll
+		}
+
 		*-clang-g++ {
 			list += $$[QT_INSTALL_BINS]/libc++.dll
 		} else {
